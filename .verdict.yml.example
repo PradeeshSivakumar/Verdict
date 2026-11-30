@@ -1,0 +1,35 @@
+# .verdict.yml — per-repo configuration for Verdict
+# Place this file in your repository root.
+
+# Paths to ignore (glob patterns)
+ignorePaths:
+  - "*.lock"
+  - "*.generated.*"
+  - "dist/**"
+  - "coverage/**"
+  - "docs/**"
+  - "__snapshots__/**"
+
+# Minimum severity to report: "info" | "warning" | "error"
+severityFloor: warning
+
+# Maximum inline comments per review (default: 8)
+commentCap: 8
+
+# Confidence threshold 0.0–1.0 (default: 0.7)
+confidenceThreshold: 0.7
+
+# Enable the sandbox runner for build/test execution
+enableSandbox: true
+
+# Enable the second-pass critic that tries to refute findings
+enableCriticPass: true
+
+# Custom rules (appended to the analysis prompt)
+customRules: []
+  # - "All database queries must use parameterized statements"
+  # - "React components must have displayName set"
+
+# Language/framework hints (auto-detected if omitted)
+# language: typescript
+# framework: express

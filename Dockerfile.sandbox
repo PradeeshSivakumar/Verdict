@@ -1,0 +1,36 @@
+# verdict-sandbox — locked-down execution environment for PR code
+#
+# Phase 5: Security constraints
+#   - No secrets or host volumes
+#   - Run with: --network none --cap-drop ALL --read-only (tmpfs on /tmp)
+#   - CPU and memory limits applied at runtime
+
+FROM node:20-slim
+
+LABEL org.opencontainers.image.title="verdict-sandbox"
+LABEL org.opencontainers.image.description="Sandboxed environment for Verdict PR code execution"
+
+# Install git and common build tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    python3 \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install pnpm and yarn globally
+RUN npm install -g pnpm@latest yarn@latest c8@latest
+
+# Create workspace directory
+RUN mkdir -p /workspace && chmod 777 /workspace
+
+# Create non-root user for execution
+RUN groupadd -g 1001 sandbox && \
+    useradd -u 1001 -g sandbox -m -s /bin/bash sandbox
+
+# Default workdir
+WORKDIR /workspace
+
+# Run as non-root
+USER sandbox
+
+# No CMD — the command is provided at container creation
